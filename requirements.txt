@@ -9,12 +9,18 @@ wandb
 omegaconf
 hydra-core
 huggingface_hub
-packaging 
-ninja 
-wheel 
-setuptools 
+packaging
+ninja
+wheel
+setuptools
 setuptools-scm
 pydantic-core
-huggingface_hub 
+huggingface_hub
 numba
 triton
+
+# Market Data Analysis Dependencies
+requests>=2.31.0
+pandas>=2.0.0
+pyyaml>=6.0
+tabulate>=0.9.0  # For DataFrame.to_markdown()

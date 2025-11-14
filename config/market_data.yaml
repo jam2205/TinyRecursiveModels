@@ -1,0 +1,76 @@
+# Market Data Analysis Configuration
+
+# Ollama API Configuration
+ollama:
+  base_url: "http://localhost:11434"
+  model: "phi4:4bit"  # Phi-4 4-bit quantized model
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 40
+  num_ctx: 128000  # Phi-4 long context support (128k tokens)
+  repeat_penalty: 1.1
+  timeout: 300  # 5 minutes
+  stream: false
+
+# Data Loading Configuration
+data:
+  data_root: "data"
+  default_nrows: null  # Load all rows by default
+  parse_dates: true
+  date_column: "timestamp"
+
+# Analysis Configuration
+analysis:
+  # Market categories to analyze
+  categories:
+    - bonds
+    - fx
+    - metals
+    - indices
+
+  # Context window for analysis (number of recent data points)
+  context_window: 1000
+
+  # Analysis prompts
+  system_prompt: |
+    You are an expert financial market analyst with deep knowledge of:
+    - Fixed income markets (Treasury bonds, yield curves, duration risk)
+    - Foreign exchange markets (currency pairs, dollar strength, carry trades)
+    - Precious metals markets (gold, silver as inflation hedges and safe havens)
+    - Equity index futures (S&P 500, NASDAQ, Dow Jones, Russell 2000)
+
+    Your analysis should be:
+    - Data-driven and objective
+    - Consider cross-market relationships and correlations
+    - Identify regime changes and market transitions
+    - Provide actionable insights for risk management
+
+  # Example analysis types
+  analysis_types:
+    - market_regime: "Identify the current market regime (risk-on, risk-off, transition)"
+    - correlation: "Analyze cross-asset correlations and divergences"
+    - volatility: "Assess volatility levels and volatility regime"
+    - yield_curve: "Analyze yield curve shape and implications"
+    - safe_haven: "Evaluate safe-haven flows (bonds, gold, dollar)"
+    - risk_sentiment: "Gauge overall market risk sentiment"
+
+# Pipeline Configuration
+pipeline:
+  # Maximum data points to include in context
+  max_context_rows: 100
+
+  # Aggregation methods for long time series
+  aggregation:
+    method: "resample"  # 'resample', 'downsample', 'summary'
+    frequency: "1H"  # For resampling
+
+  # Output formatting
+  output:
+    format: "markdown"  # 'markdown', 'json', 'text'
+    include_data_summary: true
+    include_timestamp: true
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

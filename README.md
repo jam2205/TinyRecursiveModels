@@ -135,6 +135,58 @@ arch.H_cycles=3 arch.L_cycles=4 \
 
 *Runtime:* < 24 hours
 
+## Market Data Analysis Module
+
+This repository now includes a market data analysis module that uses Phi-4 4-bit (via Ollama) for long-context financial market analysis. This complements the TRM architecture by providing:
+
+- **Multi-Asset Coverage**: Bonds, FX, Precious Metals, Equity Indices
+- **Long Context**: Leverage Phi-4's 128k token context window for comprehensive analysis
+- **CPU-Optimized**: 4-bit quantized model for efficient CPU inference
+- **Cross-Asset Analysis**: Analyze correlations and regimes across markets
+
+### Quick Start
+
+1. **Install and start Ollama:**
+```bash
+# Install Ollama
+curl -fsSL https://ollama.ai/install.sh | sh
+
+# Start server
+ollama serve
+
+# Pull Phi-4 4-bit model
+ollama pull phi4:4bit
+```
+
+2. **Install additional dependencies:**
+```bash
+pip install -r requirements.txt  # Includes pandas, requests, pyyaml, tabulate
+```
+
+3. **Run market analysis:**
+```bash
+# Analyze all markets
+python market_analysis_example.py --mode all --nrows 100
+
+# Interactive chat mode
+python market_analysis_example.py --mode chat
+
+# Specific market analysis
+python market_analysis_example.py --mode bonds --nrows 200
+```
+
+### Data Structure
+
+```
+data/
+├── bonds/          # US Treasury yields, curve slopes, MOVE index
+├── fx/             # Dollar Index, USD/JPY, EUR/USD, cross pairs
+├── metals/         # Gold (XAU/USD), Silver (XAG/USD)
+└── indices/        # NASDAQ, S&P 500, Dow Jones, Russell 2000 futures
+```
+
+For detailed documentation, see [market_data/README.md](market_data/README.md).
+
 ## Reference
 
 If you find our work useful, please consider citing:
